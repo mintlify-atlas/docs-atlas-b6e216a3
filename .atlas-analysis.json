@@ -1,0 +1,58 @@
+{
+  "projectType": "ai-ml",
+  "projectName": "BeamFinder",
+  "projectDescription": "YOLO-based drone detection pipeline for THz beam steering line-of-sight communication",
+  "theme": "aspen",
+  "primaryColor": "#2563eb",
+  "lightColor": "#60a5fa",
+  "darkColor": "#1e40af",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "quickstart",
+          "installation"
+        ]
+      },
+      {
+        "group": "Guides",
+        "pages": [
+          "guides/training",
+          "guides/detection",
+          "guides/dataset-setup"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "reference/configuration",
+          "reference/output-format",
+          "reference/model-comparison"
+        ]
+      },
+      {
+        "group": "Resources",
+        "pages": [
+          "troubleshooting",
+          "known-issues"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "YOLO26s fine-tuning on DeepSense Scenario 23 drone dataset",
+    "Drone detection with bounding box coordinate output to CSV",
+    "Model comparison study across YOLO26 variants (n/s/m/l/x)",
+    "Optimized for GPU training with A100 support",
+    "Rectangular training for 16:9 aspect ratio images"
+  ],
+  "publicApiSurface": [
+    "train.py - Fine-tune YOLO26s on drone dataset",
+    "detect.py - Run inference and output detections to CSV",
+    "study.py - Compare all YOLO26 model variants",
+    "data.yaml - Dataset configuration",
+    "detections.csv output format (image, x_center, y_center, width, height, confidence, class)"
+  ]
+}
