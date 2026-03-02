@@ -333,17 +333,13 @@ If your system has less than 16GB RAM, change `cache="ram"` to `cache="disk"` in
   <Accordion title="Finding the bounding box annotations">
     **Issue**: Initially thought the dataset didn't include bbox labels.
     
-    **Resolution**: The 11,387 YOLO-format `.txt` files are included in the original DeepSense download. They just need to be paired with images and organized into the YOLO directory structure.
-    
-    See [issues.md#2](../source/issues.md) for details.
+    **Resolution**: The 11,387 YOLO-format `.txt` files are included in the original DeepSense download. They just need to be paired with images and organized into the YOLO directory structure. See the [Known Issues](/known-issues) page for more details.
   </Accordion>
 
   <Accordion title="Uneven distribution across capture sessions">
     **Issue**: The 51 capture sessions have very uneven counts (some 1 image, others 1000+).
     
-    **Mitigation**: Shuffling before splitting ensures train/val/test sets have a reasonable mix of conditions. This hasn't caused problems in practice.
-    
-    See [issues.md#3](../source/issues.md) for details.
+    **Mitigation**: Shuffling before splitting ensures train/val/test sets have a reasonable mix of conditions. This hasn't caused problems in practice. See the [Known Issues](/known-issues) page for more details.
   </Accordion>
 </AccordionGroup>
 

@@ -218,9 +218,7 @@ Results are saved to:
   <Accordion title="Windows multiprocessing error">
     **Problem**: `RuntimeError` when `workers > 0` on Windows
     
-    **Solution**: Set `workers=0` in train.py:23. The `cache="ram"` setting compensates for single-threaded data loading.
-    
-    See [issues.md#4](../source/issues.md) for details.
+    **Solution**: Set `workers=0` in train.py:23. The `cache="ram"` setting compensates for single-threaded data loading. See the [Known Issues](/known-issues) page for more details.
   </Accordion>
 
   <Accordion title="Out of memory during training">
@@ -240,9 +238,7 @@ Results are saved to:
   </Accordion>
 
   <Accordion title="No 'drone' class in pretrained model">
-    **Expected Behavior**: YOLO26s is pretrained on COCO (80 classes: person, car, bird, etc.) without a drone class. This is why fine-tuning is required.
-    
-    See [issues.md#1](../source/issues.md) for details.
+    **Expected Behavior**: YOLO26s is pretrained on COCO (80 classes: person, car, bird, etc.) without a drone class. This is why fine-tuning is required. See the [Known Issues](/known-issues) page for more details.
   </Accordion>
 </AccordionGroup>
 
