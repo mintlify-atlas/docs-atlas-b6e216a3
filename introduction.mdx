@@ -1,0 +1,158 @@
+---
+title: BeamFinder
+description: YOLO-based drone detection pipeline for THz beam steering applications
+---
+
+<img
+  className="block dark:hidden"
+  src="/images/hero-light.svg"
+  alt="BeamFinder Hero Light"
+/>
+<img
+  className="hidden dark:block"
+  src="/images/hero-dark.svg"
+  alt="BeamFinder Hero Dark"
+/>
+
+## Overview
+
+BeamFinder is a specialized detection pipeline that uses YOLO26s to locate drones in images and outputs bounding box coordinates for THz (terahertz) beam steering applications. Built as part of a research study on line-of-sight beam steering for THz communication, BeamFinder fine-tunes state-of-the-art object detection models on drone imagery and provides precise spatial coordinates for targeting systems.
+
+<CardGroup cols={2}>
+  <Card
+    title="Quick Start"
+    icon="rocket"
+    href="/quickstart"
+  >
+    Get detecting drones in under 5 minutes with our quickstart guide
+  </Card>
+  <Card
+    title="Installation"
+    icon="download"
+    href="/installation"
+  >
+    Complete installation and setup instructions for training and inference
+  </Card>
+  <Card
+    title="Training Guide"
+    icon="brain"
+    href="/training"
+  >
+    Fine-tune YOLO26s on custom drone datasets with optimized hyperparameters
+  </Card>
+  <Card
+    title="Detection API"
+    icon="crosshairs"
+    href="/detection"
+  >
+    Run inference and export bounding box coordinates to CSV
+  </Card>
+</CardGroup>
+
+## How It Works
+
+BeamFinder operates in two phases:
+
+<Steps>
+  <Step title="Training Phase">
+    Fine-tunes YOLO26s on the DeepSense Scenario 23 drone dataset (11,387 annotated images) to learn drone-specific features. The pretrained COCO model has no "drone" class, so this fine-tuning step is essential.
+  </Step>
+  
+  <Step title="Detection Phase">
+    Runs the fine-tuned model on test images and outputs normalized bounding box coordinates (x_center, y_center, width, height) to CSV format for downstream beam steering controllers.
+  </Step>
+</Steps>
+
+## Key Features
+
+### YOLO26s Architecture
+
+BeamFinder uses the latest YOLO26s model from Ultralytics, providing state-of-the-art detection accuracy with real-time inference speeds. The model is optimized for single-class detection (drones) with custom training augmentations.
+
+### Production-Ready Pipeline
+
+- **CSV Export**: Outputs detection coordinates in a structured format ready for beam steering systems
+- **Batch Inference**: Process multiple images efficiently with configurable batch sizes
+- **Confidence Filtering**: Configurable confidence threshold (default 0.4) to control precision/recall tradeoff
+- **Annotated Outputs**: Generates visualizations with bounding boxes overlaid on images
+
+### Optimized for A100 GPUs
+
+The training pipeline includes A100-specific optimizations:
+
+```python
+torch.backends.cuda.matmul.allow_tf32 = True
+torch.backends.cudnn.allow_tf32 = True
+torch.backends.cudnn.benchmark = True
+```
+
+With `compile=True` for torch.compile support (10-30% faster training on PyTorch 2.x).
+
+## Dataset
+
+BeamFinder is trained on **DeepSense Scenario 23**, a comprehensive drone detection dataset:
+
+- **11,387 total images** with YOLO-format bounding box annotations
+- **7,970 training images** (70%)
+- **1,708 validation images** (15%)
+- **1,709 test images** (15%)
+- **960×540 resolution** (16:9 aspect ratio)
+- **Single class**: drone
+
+<Note>
+  Images come from 51 different capture sessions with varying lighting conditions, backgrounds, and drone positions. The dataset is shuffled before splitting to ensure diverse representation across all sets.
+</Note>
+
+## Output Format
+
+Detections are saved to `output/detections.csv` with the following structure:
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `image` | string | Source image filename |
+| `x_center` | float | Bounding box center X coordinate (pixels) |
+| `y_center` | float | Bounding box center Y coordinate (pixels) |
+| `width` | float | Bounding box width (pixels) |
+| `height` | float | Bounding box height (pixels) |
+| `confidence` | float | Detection confidence score (0-1) |
+| `class` | string | Detected object class ("drone") |
+
+## Performance
+
+After 100 epochs of training with optimized hyperparameters:
+
+- **Image size**: 960×540 (rectangular training with `rect=True`)
+- **Batch size**: Automatic (90% GPU memory utilization)
+- **Data augmentation**: Rotation (±15°), vertical flip (50%), scale (0.9), translate (0.2)
+- **Learning rate**: Cosine annealing scheduler
+- **Early stopping**: 20 epochs patience
+
+<Warning>
+  The COCO-pretrained YOLO26s model does not include a "drone" class. Fine-tuning on drone-specific data is required for accurate detection.
+</Warning>
+
+## Use Cases
+
+- **THz Beam Steering**: Provide real-time target coordinates for terahertz communication systems
+- **Counter-UAS Systems**: Detect and track unauthorized drones in restricted airspace
+- **Research**: Study line-of-sight communication challenges with mobile aerial targets
+- **Dataset Generation**: Create annotated datasets for downstream ML tasks
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card
+    title="Run Your First Detection"
+    icon="play"
+    href="/quickstart"
+  >
+    Follow the quickstart to detect drones in under 5 minutes
+  </Card>
+  <Card
+    title="Set Up Your Environment"
+    icon="gear"
+    href="/installation"
+  >
+    Install dependencies and configure your training environment
+  </Card>
+</CardGroup>
